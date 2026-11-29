@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gloria Gao · Projects</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: friendly, clear, analyst-who-also-designs; confident, not loud
+   IDEA: three case files, each with its own world: night, signal, farm
+   PICTURE: hero triptych of three panels (moon over bars, signal arcs, pixel crop rows) with each project's headline figure
+   COLOUR and TYPE: white ground + ink; night indigo, signal red, farm green, one per project; Sora 600 headings, Inter body
+   LAYOUT: nav, hero text over triptych, one band per project (meta, question, charts, insights), about + contact, footer */
+:root{color-scheme:light dark;
+--bg:light-dark(#fbfbfa,#111114);--ink:light-dark(#16161a,#ececf0);--mute:light-dark(#5b5b66,#a3a3ae);
+--line:light-dark(#e3e3e8,#2a2a31);--card:light-dark(#ffffff,#1a1a1f);
+--night:#2c2a6e;--night2:light-dark(#2c2a6e,#aeaaff);--nightsoft:light-dark(#ebeafb,#23224a);
+--sig:#d4372c;--sig2:light-dark(#b8281e,#ff8a7f);--sigsoft:light-dark(#fdecea,#3a1d1b);
+--tv:#e50914;--tv2:light-dark(#d10812,#ff4b55);--tvsoft:#141414;--farm:#3c8a3a;--farm2:light-dark(#2f7a2d,#8fd88a);--farmsoft:light-dark(#e9f5e6,#1c3019)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Sora,Inter,sans-serif;font-weight:600;line-height:1.1;text-wrap:balance;margin:0}
+h1{font-size:clamp(34px,5vw,52px)}h2{font-size:clamp(28px,3.6vw,40px)}h3{font-size:20px;line-height:1.25}
+p{margin:0 0 14px;max-width:68ch}a{color:inherit}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:6px 22px;padding:12px max(5vw,16px)}
+nav b{font-family:Sora;font-weight:600;margin-right:auto}
+nav a{text-decoration:none;color:var(--mute);font-size:15px;padding:8px 0}nav a:hover,nav a:focus-visible{color:var(--ink)}
+.hero{padding-bottom:20px}
+.lede{font-size:17px;color:var(--mute);margin-top:16px}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0 0;padding:0;list-style:none}
+.tags li{border:1px solid var(--line);border-radius:99px;padding:5px 12px;font-size:14px;background:var(--card)}
+.trip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:32px}
+.panel{position:relative;border-radius:18px;overflow:hidden;color:#fff;text-decoration:none;min-height:300px;display:flex;flex-direction:column;justify-content:flex-end;padding:22px;transition:transform .25s}
+.panel:hover,.panel:focus-visible{transform:translateY(-4px)}
+.panel svg{position:absolute;inset:0;width:100%;height:100%}
+.panel .t{position:relative;font-family:Sora;font-weight:600;font-size:19px;line-height:1.2}
+.panel .n{position:relative;font-family:Sora;font-weight:700;font-size:clamp(30px,3vw,42px);line-height:1}
+.panel .s{position:relative;font-size:14px;opacity:.88;margin-top:6px}
+.p1{background:linear-gradient(160deg,#3b398c,#1b1a47)}.p2{background:linear-gradient(160deg,#e2493d,#9e2219)}.p3{background:linear-gradient(160deg,#4e9e47,#2a6427)}.p4{background:linear-gradient(160deg,#2a2a2a,#050505)}
+.proj{border-top:1px solid var(--line)}
+.head{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:28px 48px;align-items:start}
+.kicker{font-size:14px;font-weight:600;margin-bottom:10px}
+.meta{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 16px;font-size:15px;margin:0;padding:18px;border-radius:14px;background:var(--card);border:1px solid var(--line)}
+.meta dt{color:var(--mute)}.meta dd{margin:0}
+.q{font-family:Sora;font-size:19px;line-height:1.4;margin:18px 0 14px;padding-left:16px;border-left:3px solid currentColor}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;margin-top:30px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px}
+.box h3{margin-bottom:4px}.cap{font-size:14px;color:var(--mute);margin-bottom:16px}
+.row{display:grid;grid-template-columns:9.5em minmax(0,1fr) 4.2em;gap:10px;align-items:center;margin:9px 0;font-size:15px}
+.bar{height:22px;border-radius:6px;background:var(--line);overflow:hidden}
+.bar i{display:block;height:100%;border-radius:6px;transition:width .4s}
+.val{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap;font-weight:600}
+.grp{font-size:14px;font-weight:600;margin:16px 0 2px}.grp:first-of-type{margin-top:0}
+.ins{list-style:none;padding:0;margin:30px 0 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.ins li{padding:20px;border-radius:16px}
+.ins b{display:block;font-family:Sora;font-weight:600;font-size:17px;line-height:1.3;margin-bottom:6px}
+.ins span{font-size:15px}
+.links{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:99px;border:1.5px solid currentColor;text-decoration:none;font-weight:600;font-size:15px}
+button.btn{background:none;color:inherit;font-family:inherit;cursor:pointer}
+.tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:18px}
+.tiles div{padding:14px;border-radius:12px;background:var(--tvsoft);color:#e8e8e8}
+.tiles b{display:block;font-family:Sora;font-weight:700;font-size:26px;line-height:1.1;color:#ff3b45}
+.tiles span{font-size:14px}
+.sol{list-style:none;padding:0;margin:0}.sol li{padding:12px 0;border-top:1px solid var(--line);font-size:15px}.sol li:first-child{border-top:0;padding-top:0}
+.sol b{font-family:Sora;font-weight:600}.mine{display:inline-block;font-size:12px;font-weight:600;padding:2px 8px;border-radius:99px;background:var(--tv);color:#fff;margin-left:6px}
+.viewer{position:fixed;inset:0;z-index:20;background:rgba(8,10,12,.92);display:flex;flex-direction:column;padding:14px max(3vw,10px)}
+.viewer[hidden]{display:none}
+.vbar{display:flex;align-items:center;gap:10px;color:#fff;margin-bottom:10px;flex-wrap:wrap}.vbar b{font-family:Sora;font-weight:600;margin-right:auto}
+.vbar button{min-height:44px;min-width:44px;border-radius:99px;border:1.5px solid #fff;background:none;color:#fff;font:600 15px Inter,sans-serif;padding:0 16px;cursor:pointer}
+.track{flex:1;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:16px;align-items:center}
+.track figure{flex:0 0 100%;margin:0;scroll-snap-align:center;display:flex;align-items:center;justify-content:center;height:100%}
+.track img{max-width:100%;max-height:100%;border-radius:8px;object-fit:contain}
+.btn:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #7c7cff;outline-offset:2px}
+.c4{color:var(--tv2)}.s4{background:var(--tvsoft);color:#f2f2f2}.s4 b.c4{color:#ff3b45}.c1{color:var(--night2)}.c2{color:var(--sig2)}.c3{color:var(--farm2)}
+.s1{background:var(--nightsoft)}.s2{background:var(--sigsoft)}.s3{background:var(--farmsoft)}
+.sim label{display:block;font-size:14px;font-weight:600;margin:0 0 6px}
+.sim .ctl{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;margin-bottom:12px}
+input[type=range]{width:100%;height:44px;accent-color:var(--night2)}
+select{width:100%;min-height:44px;font:16px Inter,sans-serif;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:0 10px}
+.big{font-family:Sora;font-weight:700;font-size:clamp(30px,4vw,40px);line-height:1}
+.words{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:baseline}
+.words span{font-family:Sora;font-weight:600;color:var(--farm2);line-height:1.1}
+.words small{font-family:Inter;font-weight:500;font-size:12px;color:var(--mute);margin-left:3px}
+.topics{counter-reset:t;list-style:none;padding:0;margin:0}
+.topics li{counter-increment:t;display:grid;grid-template-columns:30px minmax(0,1fr);gap:10px;padding:10px 0;border-top:1px solid var(--line);font-size:15px}
+.topics li:first-child{border-top:0}
+.topics li::before{content:counter(t);width:26px;height:26px;border-radius:50%;background:var(--farmsoft);color:var(--farm2);display:grid;place-items:center;font-weight:600;font-size:13px}
+.note{font-size:13px;color:var(--mute);margin-top:12px}
+.about{background:var(--card);border-top:1px solid var(--line)}
+.traits{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:26px}
+.traits div{padding:18px;border:1px solid var(--line);border-radius:14px;background:var(--bg)}
+.traits b{display:block;font-family:Sora;font-weight:600;margin-bottom:4px}
+.traits span{font-size:15px;color:var(--mute)}
+footer{padding:28px max(5vw,16px);font-size:14px;color:var(--mute);border-top:1px solid var(--line)}
+@media(max-width:1100px){.trip{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:900px){.head,.grid2{grid-template-columns:minmax(0,1fr)}.ins,.traits{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.trip{grid-template-columns:minmax(0,1fr)}.panel{min-height:200px}.row{grid-template-columns:7em minmax(0,1fr) 3.8em;font-size:14px}.sim .ctl{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<nav><div class="wrap"><b>Gloria Gao</b><a href="#sleep">Sleep &amp; screens</a><a href="#singtel">Singtel</a><a href="#stardew">Stardew Valley</a><a href="#netflix">Netflix</a><a href="#about">About</a></div></nav>
+
+<header class="band hero"><div class="wrap">
+  <h1>Gloria Gao, communication student who designs, edits and analyses</h1>
+  <p class="lede">Communication master's student at the National University of Singapore, with a Media and Information degree from the University of Amsterdam. These four projects from this semester show how I use R and Python to turn data and online conversation into clear insights and strategies for brands, game studios and the public.</p>
+  <ul class="tags"><li>R · tidyverse · ggplot2</li><li>Python · pandas · NLTK · Gensim</li><li>VADER · RoBERTa · LDA · BERTopic</li><li>Social media audit</li><li>Strategy &amp; presentation design</li><li>Data storytelling</li></ul>
+  <div class="trip">
+    <a class="panel p1" href="#sleep">
+      <svg viewBox="0 0 300 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <circle cx="222" cy="70" r="34" fill="#f3f0ff" opacity=".95"/><circle cx="238" cy="60" r="30" fill="#33318a"/>
+        <g fill="#fff" opacity=".7"><circle cx="60" cy="50" r="2"/><circle cx="120" cy="90" r="1.5"/><circle cx="170" cy="40" r="1.6"/><circle cx="90" cy="130" r="1.2"/><circle cx="260" cy="140" r="1.4"/></g>
+        <g fill="#8f8bff" opacity=".5"><rect x="190" y="150" width="22" height="150" rx="4"/><rect x="220" y="185" width="22" height="115" rx="4"/><rect x="250" y="225" width="22" height="75" rx="4"/></g>
+      </svg>
+      <span class="n">−1.3 h</span><span class="t">Sleep &amp; bedtime screens</span><span class="s">sleep per extra hour of bedtime phone use</span>
+    </a>
+    <a class="panel p2" href="#singtel">
+      <svg viewBox="0 0 300 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <g fill="none" stroke="#fff" stroke-linecap="round" opacity=".55"><path d="M200 120a40 40 0 0 1 56 0" stroke-width="9"/><path d="M180 98a70 70 0 0 1 96 0" stroke-width="9" opacity=".7"/><path d="M160 76a100 100 0 0 1 136 0" stroke-width="9" opacity=".45"/></g>
+        <circle cx="228" cy="146" r="10" fill="#fff" opacity=".8"/>
+        <g fill="#fff" opacity=".18"><rect x="30" y="40" width="90" height="34" rx="12"/><rect x="60" y="88" width="70" height="30" rx="12"/></g>
+      </svg>
+      <span class="n">1.4% vs 29%</span><span class="t">Singtel: official vs Reddit</span><span class="s">negative sentiment in official news vs on Reddit (RoBERTa)</span>
+    </a>
+    <a class="panel p3" href="#stardew">
+      <svg viewBox="0 0 300 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <circle cx="60" cy="56" r="24" fill="#ffe27a" opacity=".9"/>
+        <g transform="translate(0,-95)"><g fill="#7a4f2a" opacity=".45"><rect x="130" y="210" width="170" height="60" rx="6"/></g>
+        <g fill="#9be38f"><rect x="150" y="186" width="12" height="24"/><rect x="144" y="180" width="12" height="12"/><rect x="186" y="176" width="12" height="34"/><rect x="192" y="168" width="12" height="12"/><rect x="222" y="190" width="12" height="20"/><rect x="216" y="184" width="12" height="12"/><rect x="258" y="180" width="12" height="30"/><rect x="264" y="172" width="12" height="12"/></g>
+        <g fill="#5b3a1e" opacity=".5"><rect x="140" y="230" width="150" height="8"/><rect x="140" y="252" width="150" height="8"/></g></g>
+      </svg>
+      <span class="n">56%</span><span class="t">Why Stardew Valley is loved</span><span class="s">of 12,973 Reddit posts and comments read as positive</span>
+    </a>
+    <a class="panel p4" href="#netflix">
+      <svg viewBox="0 0 300 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <rect x="150" y="34" width="124" height="80" rx="10" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="4"/><path d="M200 56l30 18-30 18z" fill="#e50914"/>
+        <g fill="#e50914" opacity=".35"><rect x="150" y="124" width="38" height="52" rx="6"/><rect x="193" y="124" width="38" height="52" rx="6"/><rect x="236" y="124" width="38" height="52" rx="6"/></g>
+        <g fill="#ff3b45" opacity=".7"><rect x="40" y="40" width="20" height="30" rx="4"/><rect x="66" y="52" width="20" height="18" rx="4"/></g>
+      </svg>
+      <span class="n">7.8%</span><span class="t">Netflix in the attention economy</span><span class="s">Netflix's share of US TV viewing, vs YouTube's 14.2%</span>
+    </a>
+  </div>
+</div></header>
+
+<!-- PROJECT 1 -->
+<section class="band proj" id="sleep"><div class="wrap">
+  <div class="head">
+    <div>
+      <div class="kicker c1">Project 1 · Data analysis &amp; interactive website</div>
+      <h2>Phone use, sleep and chronotype</h2>
+      <p class="q c1">Does the relationship between bedtime phone use and sleep differ for morning larks, intermediates and night owls?</p>
+      <p>We explored a synthetic, research-calibrated dataset of 8,500 people and 18 variables, using age, occupation, chronotype, bedtime phone minutes, total sleep and next-day fatigue. We summarised the groups, built four ggplot2 visualisations, fitted two linear models and published the results as an interactive website.</p>
+    </div>
+    <dl class="meta">
+      <dt>Course</dt><dd>NMC5344 Coding for Communicators</dd>
+      <dt>Team</dt><dd>Five team members, including me</dd>
+      <dt>Tools</dt><dd>R, tidyverse, ggplot2, modelr, GitHub Pages</dd>
+      <dt>Methods</dt><dd>Descriptive statistics, box plots, faceted charts, interaction regression, model comparison (adjusted R²)</dd>
+      <dt>Output</dt><dd>Report and interactive data website</dd>
+    </dl>
+  </div>
+
+  <div class="grid2">
+    <div class="box">
+      <h3>Same phone time, different sleep</h3>
+      <p class="cap">Group averages by chronotype. Phone use is nearly identical, yet sleep and fatigue are not.</p>
+      <div id="chrono"></div>
+    </div>
+    <div class="box sim">
+      <h3>Change the evening</h3>
+      <p class="cap">Predicted sleep from our Model 2 (phone use × chronotype + occupation). Move the slider to try it.</p>
+      <div class="ctl">
+        <div><label for="mins">Bedtime phone use: <span id="minsv">60</span> min</label><input id="mins" type="range" min="0" max="180" step="5" value="60"></div>
+        <div><label for="occ">Occupation</label><select id="occ"></select></div>
+      </div>
+      <div id="pred"></div>
+      <p class="note">Uses the model's coefficients. Values below the 3.2-hour floor seen in the data are shown as 3.2 h. Simulated data, so this is not a prediction for real people.</p>
+    </div>
+  </div>
+
+  <ul class="ins">
+    <li class="s1"><b class="c1">Every extra hour on the phone ≈ 1.3 hours less sleep</b><span>The effect is almost the same for all three chronotypes: the lines run nearly parallel.</span></li>
+    <li class="s1"><b class="c1">Chronotype sets the starting level</b><span>At the same phone use, intermediates sleep about 1 hour less and night owls about 2.5 hours less than morning larks.</span></li>
+    <li class="s1"><b class="c1">Occupation explains 10 more points</b><span>Adding occupation lifted adjusted R² from 0.695 to 0.794. Healthcare and shift workers sleep about 1.4 hours less; night-owl shift workers average just 3.9 hours.</span></li>
+  </ul>
+  <div class="links c1"><a class="btn" href="https://kstt277.github.io/Abedtimeaddiction/">Open the interactive website</a></div>
+</div></section>
+
+<!-- PROJECT 2 -->
+<section class="band proj" id="singtel"><div class="wrap">
+  <div class="head">
+    <div>
+      <div class="kicker c2">Project 2 · Social listening &amp; content strategy</div>
+      <h2>Mind the gap: Singtel's official voice vs customer reality</h2>
+      <p class="q c2">How do the topics and sentiment in Singtel's official communication compare with what users discuss on Reddit?</p>
+      <p>We audited Singtel's six social accounts, then compared 208 official news items (Brand24, filtered for Singtel's own voice) with 1,209 Reddit posts and comments from r/singapore, r/askSingapore and r/SingaporeRaw. Topic modelling, sentiment analysis and a competitor benchmark fed into a content strategy for TikTok and Facebook.</p>
+    </div>
+    <dl class="meta">
+      <dt>Course</dt><dd>NMC5342 Applied Social Media Analytics</dd>
+      <dt>Team</dt><dd>Five team members, including me</dd>
+      <dt>My role</dt><dd>Dataset preparation and cleaning; sentiment analysis (VADER and RoBERTa)</dd>
+      <dt>Tools</dt><dd>Python, Colab, GPT API, Brand24, Arctic Shift, Gensim LDA, BERTopic, Rival IQ, Apify</dd>
+      <dt>Output</dt><dd>Report and Colab notebook: audit, personas, SMART objectives, SWOT and content strategy</dd>
+    </dl>
+  </div>
+
+  <div class="grid2">
+    <div class="box">
+      <h3>Two different conversations</h3>
+      <p class="cap">Top three topics on each side (share of that side's records, LDA). Each side's top three covers only about 20% of the other side.</p>
+      <div id="topics"></div>
+    </div>
+    <div class="box">
+      <h3>Official news is almost never negative</h3>
+      <p class="cap">Share of records classed negative by each model. I ran both and compared where they agree.</p>
+      <div id="neg"></div>
+      <div class="grp">Reddit sentiment in full</div>
+      <div id="reddit"></div>
+    </div>
+  </div>
+
+  <ul class="ins">
+    <li class="s2"><b class="c2">Singtel talks corporate, users talk plans</b><span>99 of 125 top-topic official records cover three corporate projects; just one of 244 matching user records mentions them.</span></li>
+    <li class="s2"><b class="c2">A gap in both attention and tone</b><span>Mobile network, SIM and data topics draw 31–38% negativity on Reddit but little official coverage. Official messaging stays upbeat while users report problems.</span></li>
+    <li class="s2"><b class="c2">Answer the three customer questions</b><span>Which service suits me? What will it cost? How will it work for me? We recommend fewer, platform-specific posts: product-integrated stories on TikTok, useful conversational posts on Facebook.</span></li>
+  </ul>
+  <p class="note">Why two models: VADER catches strong complaint words, RoBERTa reads context and transitions better, and both miss sarcasm. Using both gives a more reliable picture.</p>
+  <div class="links c2"><a class="btn" href="singtel-report.pdf" target="_blank" rel="noopener">Open the report</a><a class="btn" href="https://colab.research.google.com/drive/1Z57TyPsvQGuMOj0detwhxKGadAvP5sMA">View the Colab notebook</a></div>
+</div></section>
+
+<!-- PROJECT 3 -->
+<section class="band proj" id="stardew"><div class="wrap">
+  <div class="head">
+    <div>
+      <div class="kicker c3">Project 3 · Individual text-mining study</div>
+      <h2>Why is Stardew Valley so loved? Listening to r/StardewValley</h2>
+      <p class="q c3">What do players actually talk about, and how do they feel about the game?</p>
+      <p>I collected 12,973 data points (692 posts and 12,281 comments) posted between 26 and 31 October, cleaned the messy Reddit data, and analysed it with word frequency, TF-IDF, sentiment analysis and LDA topic modelling. As a player with 160+ hours, I checked the model's output by reading the posts myself.</p>
+    </div>
+    <dl class="meta">
+      <dt>Course</dt><dd>NMC5342 Applied Social Media Analytics</dd>
+      <dt>Team</dt><dd>Individual</dd>
+      <dt>Tools</dt><dd>Python, pandas, NLTK, TextBlob, VADER, WordCloud, Gensim, matplotlib</dd>
+      <dt>Methods</dt><dd>Custom stop words, TF-IDF, sentiment and subjectivity, 5-topic LDA with manual labels</dd>
+      <dt>Output</dt><dd>Report and Colab notebook</dd>
+    </dl>
+  </div>
+
+  <div class="grid2">
+    <div class="box">
+      <h3>A friendly, low-toxicity community</h3>
+      <p class="cap">VADER sentiment across all 12,973 posts and comments. Average subjectivity was about 0.4, so most posts are practical gameplay talk.</p>
+      <div id="sd"></div>
+      <div class="grp" style="margin-top:22px">Most frequent words</div>
+      <div class="words" id="words"></div>
+    </div>
+    <div class="box">
+      <h3>Five things players talk about</h3>
+      <p class="cap">LDA topics, labelled from their top words and from reading the posts.</p>
+      <ol class="topics">
+        <li><span><b>New-player gameplay.</b> Fishing, farming and the first community quest.</span></li>
+        <li><span><b>Mods and NPC relationships.</b> Mods for building romance and marriage with villagers.</span></li>
+        <li><span><b>Mining.</b> Skull Cavern runs; "bad" here means bad luck, not criticism.</span></li>
+        <li><span><b>Farming and items.</b> Seeds, crops, fruit, and Ginger Island in the late game.</span></li>
+        <li><span><b>Home and village life.</b> Houses and rooms described with positive words.</span></li>
+      </ol>
+    </div>
+  </div>
+
+  <ul class="ins">
+    <li class="s3"><b class="c3">Negativity is gameplay, not hate</b><span>Only about 17% of posts were negative, and most of those were normal reactions to the game ("bad luck"), not toxic speech or even criticism.</span></li>
+    <li class="s3"><b class="c3">For developers: onboarding and relationships</b><span>The early game and NPC relationships drive the most discussion, so they deserve extra care in game design and updates.</span></li>
+    <li class="s3"><b class="c3">Conversation follows the calendar</b><span>"Krobus" ranked high on TF-IDF only because players shared Halloween Krobus pumpkins, so seasonal moments shape what a community talks about.</span></li>
+  </ul>
+  <p class="note">Limits: six days during the anniversary week and Halloween; VADER can misread game words like "bomb" or "kill"; image posts were analysed by title only.</p>
+  <div class="links c3"><a class="btn" href="stardew-report.pdf" target="_blank" rel="noopener">Open the report</a><a class="btn" href="https://colab.research.google.com/drive/1xXLLTNuGgttIo74n3hztvCOdxg5vVIfg?usp=sharing">View the Colab notebook</a></div>
+</div></section>
+
+
+<!-- PROJECT 4 -->
+<section class="band proj" id="netflix"><div class="wrap">
+  <div class="head">
+    <div>
+      <div class="kicker c4">Project 4 · Strategic case study &amp; presentation</div>
+      <h2>Netflix: competing for attention, not just subscriptions</h2>
+      <p class="q c4">Is Netflix's competition shifting from streaming rivals to a wider fight for attention? And how can it use segmentation and data to improve discovery and keep people engaged, including through games?</p>
+      <p>We combined Netflix's earnings and "What We Watched" reports with industry research on microdramas, AI production and fragmented media time. A SWOT and a situational analysis led to three data-driven solutions, each with a test plan and success metrics, presented as a 21-slide deck styled like the Netflix interface.</p>
+    </div>
+    <dl class="meta">
+      <dt>Course</dt><dd>NMC5302 Digital Communications and Analytics</dd>
+      <dt>Team</dt><dd>Seven team members, including me</dd>
+      <dt>My role</dt><dd>Slide design; Solution 1: global content strategy, regional revenue charts in Excel, sharper genre recommendations and pop-up event evaluation</dd>
+      <dt>Frameworks</dt><dd>SWOT, data offense and defense, glocalization, participatory culture, STP, uses and gratifications, TAM, A/B testing</dd>
+      <dt>Output</dt><dd>Written case study and presentation</dd>
+    </dl>
+  </div>
+
+  <div class="grid2">
+    <div class="box">
+      <h3>The fight is for screen time</h3>
+      <p class="cap">Share of US TV viewing time, 2026. Free, creator-led video now outpaces Netflix.</p>
+      <div id="share"></div>
+      <div class="tiles">
+        <div><b>~6 h</b><span>daily media time per US consumer, split across many formats</span></div>
+        <div><b>+2%</b><span>Netflix viewing hours in H1 2026, still growing</span></div>
+        <div><b>6.5B+</b><span>microdrama views on YouTube in H1 2026</span></div>
+        <div><b>&gt; 1/3</b><span>of Netflix viewing is non-English titles</span></div>
+      </div>
+    </div>
+    <div class="box">
+      <h3>Three data-driven solutions</h3>
+      <p class="cap">Each one comes with a test, because engagement alone does not prove retention.</p>
+      <ul class="sol">
+        <li><b>1. Double down on global content</b><span class="mine">My part</span><br>Recommend titles by detailed attributes (themes, cast, emotional appeal) and viewing data, then A/B test the new genres. Make pop-up events modular, pair a hit IP with a newer title, and measure viewing before and after each event.</li>
+        <li><b>2. Link gaming to retention</b><br>A randomised test: no promotion vs game promotion vs IP-game promotion, tracking retention at 30, 60 and 90 days.</li>
+        <li><b>3. Discovery by audience segment</b><br>Singapore pilots: a "Find Your Next Watch" tool for Gen Z and a simpler, more accessible interface for adults aged 55+.</li>
+      </ul>
+    </div>
+  </div>
+
+  <ul class="ins">
+    <li class="s4"><b class="c4">Local stories travel globally</b><span>Non-English titles (Korean, Japanese, Spanish) draw over a third of viewing, and regions outside US and Canada bring in more than half of revenue.</span></li>
+    <li class="s4"><b class="c4">Growth is not the same as retention</b><span>Cloud gaming engagement grew 11×, but whether games keep subscribers is unproven, so we designed an experiment before more investment.</span></li>
+    <li class="s4"><b class="c4">Discovery is a churn risk</b><span>52% of 18–24-year-olds say they may cancel a service when they can't find something to watch, which makes faster discovery a priority.</span></li>
+  </ul>
+  <div class="links c4"><button class="btn" type="button" id="openSlides">Open the slides</button></div>
+</div></section>
+
+<section class="band about" id="about"><div class="wrap">
+  <h2>How I work</h2>
+  <p class="lede">I've made visual content since high school: fandom merchandise, Canva slide design, and video and short-film post-production. At KPMG Advisory (China) I managed content on RedNote, Weibo, Sohu and Bilibili, turning tax, investment and industry reports into posts, and I supported an internal event with mascot merchandise, vendor coordination and internal forum emails.</p>
+  <div class="traits">
+    <div><b>Calm and structured</b><span>I break work into clear plans and steady steps, so deadlines stay calm.</span></div>
+    <div><b>Optimistic team player</b><span>Most of my projects are group work. I'm friendly, reliable and quick to help teammates.</span></div>
+    <div><b>Visual and analytical</b><span>Strong in design and video editing, comfortable in R and Python, and I like connecting the two.</span></div>
+  </div>
+  <p class="lede" style="margin-top:26px">Mandarin and English; learning Japanese and Korean. Available for a full-time internship from 4 January 2027.<br>Email: <a href="mailto:gloria.yangxi.gao@u.nus.edu">gloria.yangxi.gao@u.nus.edu</a></p>
+</div></section>
+
+<div class="viewer" id="viewer" hidden role="dialog" aria-modal="true" aria-label="Netflix presentation slides">
+  <div class="vbar"><b>Netflix: a game changer in modern entertainment</b><span id="vcount">1 / 21</span><button type="button" id="vprev" aria-label="Previous slide">←</button><button type="button" id="vnext" aria-label="Next slide">→</button><button type="button" id="vclose">Close</button></div>
+  <div class="track" id="track"></div>
+</div>
+<footer><div class="wrap">Gao Yangxi (Gloria) · National University of Singapore · Project 1 uses a simulated dataset; Projects 2 and 3 use public Reddit and news data from 2026; Project 4 uses public reports and industry research.</div></footer>
+
+<script>
+{
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const rows=(list,max,col,unit)=>list.map(d=>`<div class="row"><span>${esc(d[0])}</span><div class="bar"><i style="width:${Math.max(1,d[1]/max*100)}%;background:${d[2]||col}"></i></div><span class="val">${esc(d[1].toFixed(d[3]??1))}${unit}</span></div>`).join('');
+const N1='#2c2a6e',N2='#6a66d9',N3='#a9a6f2';
+const chrono=[
+ ['Average sleep (hours)',[['Morning lark',7.38,N3,2],['Intermediate',6.44,N2,2],['Night owl',5.01,N1,2]],10,' h'],
+ ['Fatigue score (0–10)',[['Morning lark',2.53,N3,2],['Intermediate',3.48,N2,2],['Night owl',5.40,N1,2]],10,''],
+ ['Bedtime phone use (minutes)',[['Morning lark',59.8,N3],['Intermediate',59.6,N2],['Night owl',58.3,N1]],70,' min']];
+document.getElementById('chrono').innerHTML=chrono.map(g=>`<div class="grp">${g[0]}</div>`+rows(g[1],g[2],N2,g[3])).join('');
+
+const occ=[['Corporate 9-to-5',0],['Freelance / Creative',-0.0555],['Healthcare / Shift Worker',-1.4093],['Remote Tech',0.0131],['Student',0.0332]];
+const sel=document.getElementById('occ'),mins=document.getElementById('mins');
+sel.innerHTML=occ.map((o,i)=>`<option value="${i}">${esc(o[0])}</option>`).join('');
+const draw=()=>{
+ const m=+mins.value,o=occ[+sel.value][1];
+ document.getElementById('minsv').textContent=m;
+ const base=8.9420-0.023221*m+o;
+ const p=[['Morning lark',base,N3],['Intermediate',base-0.99246+0.000367*m,N2],['Night owl',base-2.61575+0.003573*m,N1]];
+ document.getElementById('pred').innerHTML=p.map(d=>{const v=Math.max(3.2,d[1]);return `<div class="row"><span>${d[0]}</span><div class="bar"><i style="width:${v/10*100}%;background:${d[2]}"></i></div><span class="val">${v.toFixed(1)} h</span></div>`}).join('');
+};
+mins.addEventListener('input',draw);sel.addEventListener('change',draw);draw();
+
+const R1='#d4372c',R2='#f08a80';
+document.getElementById('topics').innerHTML='<div class="grp">Official news (n = 208)</div>'+rows([['Data centre deals',24.0,R1],['Corporate expansion',21.6,R1],['Network cabling',14.4,R1]],30,R1,'%')
+ +'<div class="grp">Reddit users (n = 1,173)</div>'+rows([['Providers & plans',15.6,R2],['Roaming & charges',14.0,R2],['Home Wi-Fi',11.8,R2]],30,R2,'%');
+document.getElementById('neg').innerHTML='<div class="grp">VADER</div>'+rows([['Official news',4.8,R1],['Reddit',24.5,R2]],60,R1,'%')
+ +'<div class="grp">RoBERTa</div>'+rows([['Official news',1.4,R1],['Reddit',29.3,R2]],60,R1,'%');
+document.getElementById('reddit').innerHTML=rows([['Positive (VADER)',46.7,'#7fb37a'],['Positive (RoBERTa)',13.8,'#7fb37a'],['Neutral (VADER)',28.8,'#9a9aa6'],['Neutral (RoBERTa)',56.9,'#9a9aa6'],['Negative (VADER)',24.5,R2],['Negative (RoBERTa)',29.3,R2]],60,R1,'%');
+
+document.getElementById('sd').innerHTML=rows([['Positive',56,'#3c8a3a',0],['Neutral',26,'#9a9aa6',0],['Negative',17,'#c98b3a',0]],60,'#3c8a3a','%');
+const w=[['farm',897],['fish',506],['mod',445],['mine',408],['fishing',375],['save',366],['tree',320],['chest',284],['level',272]];
+document.getElementById('share').innerHTML=rows([['YouTube',14.2,'#9a9aa6'],['Netflix',7.8,'#e50914']],20,'#e50914','%');
+const viewer=document.getElementById('viewer'),track=document.getElementById('track'),vcount=document.getElementById('vcount');
+let cur=0,built=false;const total=21;
+const go=i=>{cur=Math.max(0,Math.min(total-1,i));track.children[cur].scrollIntoView({behavior:'smooth',inline:'center',block:'nearest'});vcount.textContent=(cur+1)+' / '+total};
+document.getElementById('openSlides').addEventListener('click',()=>{
+ if(!built){let h='';for(let i=1;i<=total;i++){const n=String(i).padStart(2,'0');h+=`<figure><img src="slides/s-${n}.jpg" alt="Slide ${i}" loading="lazy"></figure>`}track.innerHTML=h;built=true}
+ viewer.hidden=false;document.body.style.overflow='hidden';cur=0;track.scrollLeft=0;vcount.textContent='1 / '+total;document.getElementById('vclose').focus()});
+const closeV=()=>{viewer.hidden=true;document.body.style.overflow='';document.getElementById('openSlides').focus()};
+document.getElementById('vclose').addEventListener('click',closeV);
+document.getElementById('vprev').addEventListener('click',()=>go(cur-1));
+document.getElementById('vnext').addEventListener('click',()=>go(cur+1));
+track.addEventListener('scroll',()=>{const w=track.clientWidth+16;const i=Math.round(track.scrollLeft/w);if(i!==cur){cur=i;vcount.textContent=(cur+1)+' / '+total}});
+document.addEventListener('keydown',e=>{if(viewer.hidden)return;if(e.key==='ArrowRight')go(cur+1);else if(e.key==='ArrowLeft')go(cur-1);else if(e.key==='Escape')closeV()});
+document.getElementById('words').innerHTML=w.map(d=>`<span style="font-size:${14+d[1]/897*18}px">${esc(d[0])}<small>${d[1]}</small></span>`).join('');
+}
+</script>
+</body>
+</html>
